@@ -18,7 +18,9 @@ const indexable = process.env.VITE_INDEXABLE === 'true';
 // Google Search Console ownership token (the content of its HTML-tag method); a repo variable, production only. Not a secret.
 const googleSiteVerification = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
 // Google Tag Manager container for the production site, supplied by the brand owner on November 10, 2026 (she set up Google
-// Analytics and asked for the tag). The id is public in every page's HTML by design. Empty GTM_CONTAINER_ID disables it.
+// Analytics and asked for the tag). The id is public in every page's HTML by design. The workflow always passes
+// GTM_CONTAINER_ID, as an empty string when the repo variable is unset, and empty disables the tag; so the production repo
+// sets the variable (GTM-P2HFWB7T since November 10). The default below only applies to local builds.
 const gtmContainerId = (process.env.GTM_CONTAINER_ID ?? 'GTM-P2HFWB7T').trim();
 const gtmHead = gtmContainerId ? `<!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmContainerId}');</script>

@@ -33,6 +33,12 @@ paragraph (what is collected, Google's policy, the opt-out add-on). The legal "L
 2026: production build and prerender clean, snippet and noscript on all six pages, none with an empty id, none on the
 review build; Concept 06 tests 48 passed, 4 failed (all the old "Last updated" date), then the legal tests after the date
 change: 28 passed, 0 failed (26 s, four browsers).
+DEPLOYED November 10, 2026 on the project owner's word: production run 42918931205 success, but MEASURED live right after:
+no tag on any page. Cause: the workflow passes an unset repository variable as an empty string, which the build reads as
+"off", so the in-code default never applied. Fixed without a commit by setting `GTM_CONTAINER_ID=GTM-P2HFWB7T` on the
+production repository and dispatching the workflow (run 42919607704, success); the comments now say the variable must
+be set. MEASURED November 10, 2026, 3:05 PM live: snippet and noscript on all six pages, and a browser load requests
+gtm.js and sends a page_view to Google Analytics property G-31LX78FZW0; no page errors; review hub has no tag.
 
 ## Production November 9, 2026 (twenty-ninth): prerendered pages, canonical URLs, structured data, llms.txt
 

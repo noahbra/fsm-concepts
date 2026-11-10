@@ -37,7 +37,7 @@ jobs:
           VITE_INDEXABLE: ${{ vars.VITE_INDEXABLE || 'false' }}
           # Search Console HTML-tag token (production repo variable; empty = no tag).
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION || '' }}
-          # Google Tag Manager container (production). Unset = the default in vite.config.ts; set to an empty string to disable.
+          # Google Tag Manager container (production repo variable). Unset or empty = no tag on the built site.
           GTM_CONTAINER_ID: ${{ vars.GTM_CONTAINER_ID }}
         run: npm run build
       # Production only: snapshot each page's rendered HTML into dist so crawlers that do not run JavaScript

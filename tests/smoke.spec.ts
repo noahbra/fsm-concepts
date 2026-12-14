@@ -882,12 +882,12 @@ test('Concept 06 legal pages: the form and the footer link to this site\'s own t
   expect(await footer.getByRole('link', { name: 'Terms and conditions' }).getAttribute('href')).toBe('terms/');
   expect(await page.getByText('to be supplied').count()).toBe(0);
 
-  for (const [path, title, other] of [['bold/terms/', 'Terms and conditions', '../privacy/'], ['bold/privacy/', 'Privacy policy', '../terms/']] as const) {
+  for (const [path, title, other, updated] of [['bold/terms/', 'Terms and conditions', '../privacy/', 'November 10, 2026'], ['bold/privacy/', 'Privacy policy', '../terms/', 'December 14, 2026']] as const) {
     const errors = watch(page);
     await page.goto(path, { waitUntil: 'load' });
     await settle(page);
     await expect(page.locator('h1')).toHaveText(title);
-    await expect(page.getByTestId('legal-updated')).toContainText('Last updated November 10, 2026');
+    await expect(page.getByTestId('legal-updated')).toContainText(`Last updated ${updated}`);
     // every contents entry lands on a section heading on this page
     const hrefs = await page.locator('[data-testid="legal-toc"] ol a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href') ?? ''));
     expect(hrefs.length).toBeGreaterThanOrEqual(13);
@@ -905,6 +905,8 @@ test('Concept 06 legal pages: the form and the footer link to this site\'s own t
     // the source template's defects stay out: a New Mexico law clause, a Brussels arbitration court, a homecare medical disclaimer, shouting capitals
     const text = (await page.locator('.cr-legal-text').evaluate((el) => el.textContent ?? '')); // textContent: the headings are uppercased by CSS, not in the text
     for (const bad of ['New Mexico', 'Brussels', 'European Arbitration', 'homecare', 'medical advice', 'Termly', 'filmtwist.com/privacy-policy', '__', '[', ']('] ) expect(text, bad).not.toContain(bad);
+    // the November 4 interim form is gone: submissions go to the embedded form's platform, which does not ask for a lead source
+    for (const bad of ['spreadsheet', 'how you heard about us']) expect(text, bad).not.toContain(bad);
     expect(text.match(/[A-Z]{12,}/), 'no all-capitals runs').toBeNull();
     expect(text).toContain('California');
     expect(text).toContain('biz@fullschoolmarketing.com');

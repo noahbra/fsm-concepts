@@ -318,7 +318,7 @@ export const privacy: LegalDoc = {
   id: 'privacy',
   title: 'Privacy policy',
   description: `What ${L.dba} collects when you use ${L.siteHost}, why, who sees it and what you can do about it.`,
-  updated: L.updated,
+  updated: L.privacyUpdated,
   lede: `What we collect when you use this website, why, who sees it, and what you can do about it. The short line under each heading is a summary. The text below it is what applies.`,
   intro: [
     {
@@ -352,11 +352,11 @@ export const privacy: LegalDoc = {
           type: 'ul',
           items: [
             'your name, email address and phone number;',
-            'the service you are asking about, how you heard about us, and your budget range;',
+            'the service you are asking about and your budget range;',
             'what you tell us about your school or organization and what you need.',
           ],
         },
-        { type: 'p', text: 'Form submissions are kept in a spreadsheet held for us by our website administrator and emailed to our team. This site itself stores nothing you enter.' },
+        { type: 'p', text: 'Form submissions go to the forms and customer-relationship platform we use and are emailed to our team. This site itself stores nothing you enter.' },
         { type: 'p', text: 'All personal information you provide must be true, complete and accurate, and you must tell us of any changes.' },
         { type: 'h3', text: 'Sensitive information' },
         { type: 'p', text: 'We do not process sensitive information.' },

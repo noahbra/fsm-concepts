@@ -155,7 +155,9 @@ export const siteConfig = {
     /** Changed from the terms' info@filmtwist.com to the FSM address on November 3, 2026 at the client's request. */
     email: 'biz@fullschoolmarketing.com',
     siteHost: 'fullschoolmarketing.com',
+    /** The date on the terms page. The privacy notice carries its own: the two documents change at different times. */
     updated: 'November 10, 2026',
+    privacyUpdated: 'December 14, 2026',
   },
 } as const;
 

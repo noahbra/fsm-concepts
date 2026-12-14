@@ -19,6 +19,15 @@ checklist). The Concept 04 smoke test was rewritten for the worksheet. Full suit
 (1.1 min). Desktop and mobile folds and full pages were reviewed; one defect (range labels colliding with notes) was fixed
 before the rerun. Lighthouse was not rerun for this revision.
 
+## Production December 14, 2026 (thirty-first): privacy notice matches the embedded form
+
+The privacy notice still said form submissions are kept in a spreadsheet, which described the interim form of November 4;
+the embedded form replaced it on November 5. The sentence now names the forms and customer-relationship platform, "how you
+heard about us" is off the list of what the form collects (the form does not ask it), and the privacy notice carries its
+own "Last updated" date, December 14, 2026; the terms stay at November 10, 2026. The legal pages test checks one date per
+page and that neither old phrase returns. REQUIRES_CLIENT_CONFIRMATION: the final privacy wording. MEASURED
+December 14, 2026: full Playwright suite 320 passed, 4 skipped, 0 failed (3.5 min, four browsers).
+
 ## Production November 10, 2026 (thirtieth): Google Tag Manager, privacy notice updated
 
 The brand owner set up Google Search Console (Domain property, the project owner added as an owner) and Google Analytics,

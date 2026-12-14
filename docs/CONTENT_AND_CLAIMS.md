@@ -133,6 +133,14 @@ The merged direction introduces three pieces of copy that the first four concept
 | Case-study pages | `visible/work/{aspire,friendship,alpha}/` | Every figure, descriptor, story line and image is the same record as the cards (`caseStudies.ts`), with the published source cited at the foot of each page. No new claims. | As the case studies |
 | Hub checklist wording | Hub, "What Version 2 addresses" | Paraphrases of the 10/27 reviewer notes and the 10/28 asks, no names, no ratings. | Internal review copy |
 
+## Production December 14, 2026: the privacy notice describes the embedded form
+
+| Claim or content | Source and treatment | Status |
+|---|---|---|
+| Privacy notice, "Information you give us" | "Form submissions go to the forms and customer-relationship platform we use and are emailed to our team." replaces the November 4 sentence about a spreadsheet, which described the interim form retired November 5 (Version 3.14). The platform is named by role, as in the sharing section. Source: the embedded form's public settings (form `s7caTM5n0YKe6Rdj6v4h`, read December 14, 2026; email notifications on), and the brand owner's test of November 6, 2026, which arrived. | Accurate to the build; REQUIRES_CLIENT_CONFIRMATION (the brand owner's approval of the final page) |
+| Privacy notice, what the form collects | "how you heard about us" removed: the embedded form asks for name, phone, email, service, budget and a message (same settings, read December 14, 2026). | As above |
+| "Last updated" dates | The privacy notice has its own date, `siteConfig.legal.privacyUpdated`, December 14, 2026. The terms did not change and stay at November 10, 2026. | Built |
+
 ## Production November 10, 2026: Google Tag Manager and the privacy notice
 
 The brand owner supplied Google Tag Manager container GTM-P2HFWB7T (her Google Analytics) on November 10, 2026 and asked
@@ -205,7 +213,7 @@ Source: the project owner's rulings of November 4, 2026 ("we can't use the FSM-s
 |---|---|---|
 | Contact form | FilmTwist's embedded widget is a cross-origin frame whose look is set only in their form builder, so it cannot carry FSM's styling from this page. The site's own form (`FsmForm.tsx`, white card, green button, the RFI form's fields and option lists) is back, `siteConfig.leadConnector.mode: 'fsm'`. It posts one JSON document per submission to a Google Apps Script web app (`scripts/inquiry-form.gs`) attached to the Google Sheet "FilmTwist - FSM Website Inquiries - v1 - 2026-11-04" (Drive `1a7Cd-eW-wnZIMr9TgJHAnh41iHuW3fy_Ejr0QrP8Bf4`, Client Work/FilmTwist, held by the project owner, to be shared with FilmTwist). The script appends a row and emails the addresses on the sheet's Settings tab; a hidden honeypot field and a minimum fill time (3 s) replace a captcha. The widget (`'embed'`) stays available for the day an FSM-styled copy exists in FilmTwist's form builder. | Interim, ruled by the project owner November 4, 2026; REQUIRES_CLIENT_CONFIRMATION (one real submission by FilmTwist after the sheet is shared) |
 | Thank-you text | "Your message is with the team. We will reply by email." replaces the widget's configured text, which promised "next steps" by email that the widget's automation sent and this path does not. New copy. | REQUIRES_CLIENT_CONFIRMATION |
-| Privacy notice | New sentence under "Information you give us": submissions are kept in a spreadsheet held for us by our website administrator and emailed to our team; the site stores nothing. `updated` November 4, 2026. | Accurate to the build; FilmTwist's legal read still open |
+| Privacy notice | New sentence under "Information you give us": submissions are kept in a spreadsheet held for us by our website administrator and emailed to our team; the site stores nothing. `updated` November 4, 2026. | Superseded December 14, 2026 (see above); it described the interim form |
 | Consent line | Unchanged text (terms and privacy links to this site's pages; the text-message sentence stays because the form asks for a phone number). | As before |
 
 ## Concept 06 Version 3.8 (November 3, 2026): the brand owner's sign-off notes
